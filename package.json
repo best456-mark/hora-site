@@ -1,0 +1,6 @@
+{
+  "name": "bazi-check",
+  "private": true,
+  "type": "module",
+  "dependencies": { "lunar-javascript": "1.7.7" }
+}
