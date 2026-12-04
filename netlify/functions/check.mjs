@@ -21,9 +21,11 @@ function calc(y, m, d, h, mi) {
 }
 
 const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
-const json = (o, status = 200) => Response.json(o, { status, headers: { "cache-control": "no-store" } });
+const CORS = { "access-control-allow-origin": "*", "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "content-type" };
+const json = (o, status = 200) => Response.json(o, { status, headers: { "cache-control": "no-store", ...CORS } });
 
 export default async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   let b;
   try { b = await req.json(); } catch { return json({ error: "bad request" }, 400); }
   const { y, m, d, mi } = b, h = b.h ?? null;
